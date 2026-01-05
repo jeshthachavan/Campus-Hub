@@ -42,6 +42,76 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
+class FeedbackScreen extends StatelessWidget {
+  const FeedbackScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF2F2F2),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0A1A3A),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Center(
+                  child: Text(
+                    'Feedback',
+                    style: TextStyle(
+                      fontFamily: 'Arial',
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              feedbackButton('Faculty'),
+              const SizedBox(height: 12),
+              feedbackButton('Canteen'),
+              const SizedBox(height: 12),
+              feedbackButton('Campus'),
+              const SizedBox(height: 12),
+              feedbackButton('App'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Widget feedbackButton(String title) {
+  return Container(
+    width: 140,
+    height: 45,
+    decoration: BoxDecoration(
+      color: const Color(0xFF0A1A3A),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Center(
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontFamily: 'Arial',
+          color: Colors.white,
+          fontSize: 15,
+        ),
+      ),
+    ),
+  );
+}
+
 class CalendarScreen extends StatelessWidget {
   const CalendarScreen({super.key});
 
@@ -254,9 +324,8 @@ class NoticesScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // 🔷 Top Navy Bar
             Container(
-              height: 50, // increased from 13 to look better
+              height: 50,
               width: double.infinity,
               color: const Color(0xFF0A1A3A),
               alignment: Alignment.center,
@@ -270,8 +339,6 @@ class NoticesScreen extends StatelessWidget {
                 ),
               ),
             ),
-
-            // 📄 Notices List
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(16),
@@ -298,7 +365,6 @@ class NoticesScreen extends StatelessWidget {
     );
   }
 }
-
 Widget mainButtons(BuildContext context) {
   return Padding(
     padding: const EdgeInsets.all(16),
@@ -323,7 +389,15 @@ Widget mainButtons(BuildContext context) {
           },
           child: dashboardButton('Calendar'),
         ),
-        dashboardButton('Feedback'),
+        GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const FeedbackScreen()),
+            );
+          },
+          child: dashboardButton('Feedback'),
+        ),
       ],
     ),
   );
